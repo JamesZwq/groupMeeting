@@ -1,0 +1,242 @@
+:root{
+  --bg: #0b0d12;
+  --card: #111522;
+  --text: #e7e9ee;
+  --muted: #a7afc0;
+  --border: #1c2440;
+  --bad: #ff6b6b;
+  --good: #53d38d;
+  --warn: #ffd166;
+  --link: #8ab4ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  background: radial-gradient(1200px 700px at 15% 15%, rgba(138,180,255,0.14), transparent 60%),
+              radial-gradient(900px 600px at 85% 25%, rgba(83,211,141,0.10), transparent 60%),
+              var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+a{ color: var(--link); text-decoration: none; }
+a:hover{ text-decoration: underline; }
+
+.container{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 18px 18px;
+}
+
+/*
+  Layout goal:
+  - On desktop: keep the page within the viewport height.
+    Left column and right table should scroll independently.
+  - On mobile: keep normal document scroll (avoid nested scroll jank).
+*/
+.viewport{
+  /* mobile default: normal flow */
+}
+
+@media(min-width: 920px){
+  .viewport{
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .pageBody{
+    flex: 1;
+    min-height: 0; /* critical for nested overflow */
+    display: block;
+  }
+  .row{
+    height: 100%;
+    align-items: stretch;
+  }
+  .colScroll{
+    overflow-y: auto;
+    min-height: 0;
+    padding-bottom: 12px;
+  }
+
+  .colRight{
+    overflow: hidden;
+    min-height: 0;
+  }
+}
+
+.h1{
+  font-size: 26px;
+  margin: 0 0 8px;
+  letter-spacing: 0.2px;
+}
+
+.sub{
+  color: var(--muted);
+  margin: 0 0 20px;
+  line-height: 1.4;
+}
+
+.row{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media(min-width: 920px){
+  .row{ grid-template-columns: 360px 1fr; }
+}
+
+/* Buttons */
+.btnRow{ display:flex; gap:8px; flex-wrap: wrap; }
+.btn{
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(11,13,18,0.6);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.btn:hover{ border-color: rgba(138,180,255,0.45); }
+.btn:active{ transform: translateY(1px); }
+.btn.primary{ border-color: rgba(83,211,141,0.35); background: rgba(83,211,141,0.10); }
+.btn.danger{ border-color: rgba(255,107,107,0.35); background: rgba(255,107,107,0.10); }
+
+/* DataTable: make it a self-contained scroll area on desktop */
+.dtCard{ display:flex; flex-direction: column; }
+@media(min-width: 920px){
+  .dtCard{ height: 100%; min-height: 0; }
+  .dtTableWrap{ flex: 1; min-height: 0; }
+}
+
+/* Textarea */
+.textarea{
+  width: 100%;
+  border: 1px solid var(--border);
+  background: rgba(11,13,18,0.6);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--text);
+  outline: none;
+  font-size: 12.5px;
+  font-family: var(--mono);
+  line-height: 1.35;
+  resize: vertical;
+}
+.textarea:focus{
+  border-color: rgba(138,180,255,0.5);
+  box-shadow: 0 0 0 3px rgba(138,180,255,0.12);
+}
+
+.card{
+  background: rgba(17,21,34,0.78);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+}
+
+.card h2{
+  font-size: 15px;
+  margin: 0 0 10px;
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+
+.kv{
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px 10px;
+  font-size: 13px;
+}
+
+.kv .k{ color: var(--muted); }
+.kv .v{ color: var(--text); overflow-wrap: anywhere; }
+
+.badge{
+  display:inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.badge.good{ color: var(--good); border-color: rgba(83,211,141,0.35); background: rgba(83,211,141,0.08);}
+.badge.bad{ color: var(--bad); border-color: rgba(255,107,107,0.35); background: rgba(255,107,107,0.08);}
+.badge.warn{ color: var(--warn); border-color: rgba(255,209,102,0.35); background: rgba(255,209,102,0.08);}
+
+.input{
+  width: 100%;
+  border: 1px solid var(--border);
+  background: rgba(11,13,18,0.6);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--text);
+  outline: none;
+  font-size: 13px;
+}
+
+.input:focus{
+  border-color: rgba(138,180,255,0.5);
+  box-shadow: 0 0 0 3px rgba(138,180,255,0.12);
+}
+
+.tableWrap{
+  overflow:auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+th, td{
+  padding: 10px 10px;
+  border-bottom: 1px solid rgba(28,36,64,0.6);
+  vertical-align: top;
+}
+
+th{
+  position: sticky;
+  top: 0;
+  background: rgba(17,21,34,0.96);
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  z-index: 1;
+}
+
+tr:hover td{
+  background: rgba(138,180,255,0.06);
+}
+
+.code{
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.small{
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+hr{
+  border: 0;
+  border-top: 1px solid rgba(28,36,64,0.65);
+  margin: 12px 0;
+}
