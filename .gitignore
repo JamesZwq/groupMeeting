@@ -39,3 +39,12 @@ next-env.d.ts
 # Misc
 .vercel
 .turbo
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
